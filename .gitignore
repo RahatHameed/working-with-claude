@@ -1,0 +1,14 @@
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Claude Code local state (never commit machine-specific or secret config)
+.claude/settings.local.json
+.claude/WORK_STATUS.md
+
+# Scratch / work files
+_work/
+scratchpad/
+*.log
