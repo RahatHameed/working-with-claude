@@ -1,0 +1,39 @@
+{
+  "_comment": "Example Claude Code hooks. Copy the hooks you want into your settings.json (see README for which file). Each command runs from the project root; adjust the script paths if you put the scripts elsewhere. Make the scripts executable: chmod +x .claude/hooks/*.sh",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/block-protected-path.sh" }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/format-changed-file.sh" }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/run-tests-on-stop.sh" }
+        ]
+      }
+    ],
+
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/session-context.sh" }
+        ]
+      }
+    ]
+  }
+}
